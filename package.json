@@ -1,0 +1,67 @@
+{
+  "name": "antigravity-agent-token-tracker",
+  "displayName": "Antigravity Agent Token Tracker",
+  "description": "Tracks token usage per message, per day, and per week for Antigravity Agent.",
+  "version": "0.0.1",
+  "publisher": "antigravity",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravity.chat",
+        "title": "Chat with Antigravity Agent"
+      },
+      {
+        "command": "antigravity.showStats",
+        "title": "Show Antigravity Agent Token Usage"
+      },
+      {
+        "command": "antigravity.resetStats",
+        "title": "Reset Antigravity Agent Token Stats"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Agent Token Tracker",
+      "properties": {
+        "antigravity.tokenCostPerMessage": {
+          "type": "number",
+          "default": 0,
+          "description": "Cost per message (in imaginary currency) based on token usage."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.3",
+    "@types/glob": "^8.0.0",
+    "@types/mocha": "^10.0.1",
+    "glob": "^8.0.3",
+    "mocha": "^10.1.0",
+    "@vscode/test-electron": "^2.2.0"
+  },
+  "dependencies": {
+    "gpt-3-encoder": "^1.1.4"
+  }
+}
